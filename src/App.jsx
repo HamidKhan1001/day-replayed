@@ -8,7 +8,7 @@ const BASE = import.meta.env.BASE_URL;
 
 export default function App() {
   const [model, setModel] = useState(null), [dir, setDir] = useState('demo'), [err, setErr] = useState(false);
-  const [view, setView] = useState('floor'), [sel, setSel] = useState(null), [photo, setPhoto] = useState(null);
+  const [view, setView] = useState(new URLSearchParams(location.search).get('view') || 'floor'), [sel, setSel] = useState(null), [photo, setPhoto] = useState(null);
   const [playing, setPlaying] = useState(false), [speed, setSpeed] = useState(1), [t, setT] = useState(540), [q, setQ] = useState('');
   const tRef = useRef(540), playRef = useRef({ playing: false, speed: 1 });
   playRef.current = { playing, speed };
@@ -52,12 +52,14 @@ export default function App() {
         <nav aria-label="View">
           <button className={view === 'floor' ? 'on' : ''} onClick={() => setView('floor')}>Floor</button>
           <button className={view === 'stars' ? 'on' : ''} onClick={() => setView('stars')}>Constellation</button>
+          <button className={view === 'real' ? 'on' : ''} onClick={() => setView('real')}>The real day</button>
         </nav>
       </header>
 
       <main>
         <section className="stage">
-          {view === 'floor'
+          {view === 'real' ? <RealDay />
+            : view === 'floor'
             ? <FloorPlan model={model} tRef={tRef} selected={sel} onSelect={setSel} onPhoto={setPhoto} assetBase={assetBase} />
             : <Constellation model={model} selected={sel} onSelect={setSel} />}
         </section>
@@ -86,6 +88,22 @@ export default function App() {
       )}
 
       {photo && <Lightbox model={model} id={photo} assetBase={assetBase} onClose={() => setPhoto(null)} pick={id => { setPhoto(null); pick(id); }} />}
+    </div>
+  );
+}
+
+function RealDay() {
+  const [items, setItems] = useState([]);
+  useEffect(() => { fetch(`${BASE}real/real.json`).then(r => r.json()).then(setItems).catch(() => {}); }, []);
+  return (
+    <div className="real">
+      <p className="mono dim">DEVFEST PESHAWAR · REAL PHOTOS</p>
+      <div className="wall">{items.map((it, i) => (
+        <figure key={it.file} style={{ '--r': (i % 2 ? 1.6 : -1.8) + 'deg' }}>
+          <img src={`${BASE}real/${it.file}`} alt={it.caption} loading="lazy" />
+          <figcaption><span className="mono">{it.tag}</span><em>{it.caption}</em></figcaption>
+        </figure>))}
+      </div>
     </div>
   );
 }
