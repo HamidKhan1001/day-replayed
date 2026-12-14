@@ -42,11 +42,11 @@ export default function App() {
   const pick = id => { setSel(id); setQ(''); };
 
   return (
-    <div className="app">
+    <div className={'app v-' + view}>
       <header>
-        <div className="brand"><h1><i>The Day,</i> Replayed</h1><span className="mono">{model.ev.name} · {model.ev.date}{dir === 'demo' ? ' · DEMO DATA' : ''}</span></div>
+        <div className="brand"><h1>The Day,<br /><i>Replayed.</i></h1><span>{model.ev.name} · {model.ev.date}{dir === 'demo' ? ' · DEMO DATA' : ''}</span></div>
         <div className="search">
-          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Find yourself…" aria-label="Find a person" />
+          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Find yourself" aria-label="Find a person" />
           {matches.length > 0 && <ul>{matches.map(p => <li key={p.id}><button onClick={() => pick(p.id)}><i style={{ background: p.color }} />{p.name}</button></li>)}</ul>}
         </div>
         <nav aria-label="View">
@@ -67,7 +67,7 @@ export default function App() {
         <aside>
           {person ? <PersonPanel model={model} person={person} pick={pick} close={() => setSel(null)} /> : (
             <div className="now">
-              <h2 className="mono">{view === 'floor' ? 'JUST DEVELOPED' : 'HOW TO READ THIS'}</h2>
+              <h2>{view === 'floor' ? 'Just developed' : 'How to read this'}</h2>
               {view === 'floor' ? (recent.length ? <div className="grid">{recent.map(p => <button key={p.id} onClick={() => setPhoto(p.id)}><img src={`${assetBase}thumbs/${p.file}`} alt={p.caption || 'event photo'} loading="lazy" /></button>)}</div>
                 : <p className="dim">Press play, or drag the timeline. Photos appear in the room they were taken, and people drift between rooms as the photos place them. Click a dot to follow someone.</p>)
                 : <p className="dim">Each star is a person. A line means they shared a photo. Click a star to see who was in their frames, and who was in the same rooms without ever sharing one.</p>}
