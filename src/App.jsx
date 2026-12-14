@@ -60,7 +60,6 @@ export default function App() {
           {view === 'floor'
             ? <FloorPlan model={model} tRef={tRef} selected={sel} onSelect={setSel} onPhoto={setPhoto} assetBase={assetBase} />
             : <Constellation model={model} selected={sel} onSelect={setSel} />}
-          {view === 'floor' && <div className="clock mono">{fmt(t)}</div>}
         </section>
 
         <aside>
@@ -77,6 +76,7 @@ export default function App() {
       {view === 'floor' && (
         <footer>
           <button className="play" onClick={() => { if (t >= model.end - 0.5) seek(model.start); setPlaying(p => !p); }} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
+          <div className="clock">{fmt(t)}</div>
           <div className="track">
             <div className="hist" aria-hidden="true">{hist.map((n, i) => <i key={i} style={{ height: Math.min(100, n * 22) + '%' }} />)}</div>
             <input type="range" min={model.start} max={model.end} step="0.5" value={t} onChange={e => { setPlaying(false); seek(+e.target.value); }} aria-label="Time of day" />

@@ -35,18 +35,22 @@ export default function FloorPlan({ model, tRef, selected, onSelect, onPhoto, as
       // rooms
       ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.textBaseline = 'top';
       for (const r of rooms) {
-        ctx.beginPath(); ctx.roundRect(r.x, r.y, r.w, r.h, 10); ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fill();
-        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.stroke();
-        ctx.fillStyle = 'rgba(236,233,225,0.55)'; ctx.fillText(r.name.toUpperCase(), r.x + 12, r.y + 10);
-        const n = counts[r.id] || 0; if (n) { ctx.fillStyle = '#f2a33a'; ctx.textAlign = 'right'; ctx.fillText(String(n), r.x + r.w - 12, r.y + 10); ctx.textAlign = 'left'; }
+        const n = counts[r.id] || 0, busy = Math.min(1, n / 14);
+        ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.fillStyle = `rgba(217,72,43,${0.03 + busy * 0.16})`; ctx.fill();
+        ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(27,26,23,0.07)'; ctx.lineWidth = 1; ctx.beginPath();
+        for (let k = -r.h; k < r.w; k += 9) { ctx.moveTo(r.x + k, r.y + r.h); ctx.lineTo(r.x + k + r.h, r.y); } ctx.stroke(); ctx.restore();
+        ctx.lineWidth = 2.2; ctx.strokeStyle = '#1b1a17'; ctx.strokeRect(r.x, r.y, r.w, r.h);
+        ctx.fillStyle = '#efe8d8'; const lw = ctx.measureText(r.name.toUpperCase()).width + 16; ctx.fillRect(r.x + 10, r.y - 7, lw, 14);
+        ctx.fillStyle = '#1b1a17'; ctx.textBaseline = 'middle'; ctx.fillText(r.name.toUpperCase(), r.x + 18, r.y); ctx.textBaseline = 'top';
+        if (n) { ctx.font = 'italic 30px "Instrument Serif", serif'; ctx.fillStyle = 'rgba(27,26,23,0.85)'; ctx.textAlign = 'right'; ctx.fillText(String(n), r.x + r.w - 12, r.y + 8); ctx.textAlign = 'left'; ctx.font = '500 11px "JetBrains Mono", monospace'; }
       }
 
       // selected person's route up to now
       const sel = S.sel && model.people[S.sel];
       if (sel) {
         const pts = sel.sight.filter(x => x.t <= t).map(x => slot(sel, model.rooms[x.room]));
-        if (pts.length > 1) { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.setLineDash([5, 6]); ctx.strokeStyle = 'rgba(242,163,58,0.7)'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]); }
-        pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, 7); ctx.fillStyle = '#f2a33a'; ctx.fill(); });
+        if (pts.length > 1) { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.setLineDash([5, 6]); ctx.strokeStyle = '#d9482b'; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]); }
+        pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 7); ctx.fillStyle = '#d9482b'; ctx.fill(); });
       }
 
       // people
@@ -55,10 +59,10 @@ export default function FloorPlan({ model, tRef, selected, onSelect, onPhoto, as
         const cur = S.pos[p.id] || (S.pos[p.id] = { ...tg });
         const k = 1 - Math.pow(0.0005, dt); cur.x += (tg.x - cur.x) * k; cur.y += (tg.y - cur.y) * k;
         const isSel = p.id === S.sel, r = isSel ? 7.5 : 4.6;
-        if (isSel) { ctx.beginPath(); ctx.arc(cur.x, cur.y, 14, 0, 7); ctx.strokeStyle = 'rgba(242,163,58,0.55)'; ctx.lineWidth = 1.5; ctx.stroke(); }
-        ctx.beginPath(); ctx.arc(cur.x, cur.y, r, 0, 7); ctx.fillStyle = p.color; ctx.globalAlpha = S.sel && !isSel ? 0.55 : 1; ctx.fill(); ctx.globalAlpha = 1;
+        if (isSel) { ctx.beginPath(); ctx.arc(cur.x, cur.y, 14, 0, 7); ctx.strokeStyle = '#d9482b'; ctx.lineWidth = 2; ctx.stroke(); }
+        ctx.beginPath(); ctx.arc(cur.x, cur.y, r, 0, 7); ctx.fillStyle = p.color; ctx.globalAlpha = S.sel && !isSel ? 0.35 : 1; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#efe8d8'; ctx.stroke(); ctx.globalAlpha = 1;
         S.hits.push({ kind: 'p', id: p.id, x: cur.x, y: cur.y, r: 11 });
-        if (isSel) { ctx.fillStyle = '#ece9e1'; ctx.font = '500 12px "DM Sans", sans-serif'; ctx.fillText(p.name, cur.x + 12, cur.y - 6); ctx.font = '500 11px "JetBrains Mono", monospace'; }
+        if (isSel) { ctx.fillStyle = '#1b1a17'; ctx.font = 'italic 20px "Instrument Serif", serif'; ctx.fillText(p.name, cur.x + 12, cur.y - 10); ctx.font = '500 11px "JetBrains Mono", monospace'; }
       }
 
       // fresh photos "develop" in their room
@@ -68,7 +72,8 @@ export default function FloorPlan({ model, tRef, selected, onSelect, onPhoto, as
         const px = room.x + 18 + hash(ph.id) * Math.max(10, room.w - 92), py = room.y + room.h - 62 - hash(ph.id + 'y') * Math.max(0, room.h - 120) * 0.5;
         const a = Math.min(1, age / 1.5) * (1 - Math.max(0, (age - 18) / 7)), rot = (hash(ph.id + 'r') - 0.5) * 0.35;
         ctx.save(); ctx.translate(px + 34, py + 26); ctx.rotate(rot); ctx.globalAlpha = a;
-        ctx.fillStyle = '#f4f0e6'; ctx.fillRect(-34, -26, 68, 54); const im = img(`${assetBase}thumbs/${ph.file}`);
+        ctx.shadowColor = 'rgba(27,26,23,0.35)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3; ctx.fillStyle = '#fbf8f0'; ctx.fillRect(-34, -26, 68, 54); ctx.shadowColor = 'transparent';
+        ctx.fillStyle = 'rgba(217,72,43,0.55)'; ctx.fillRect(-9, -31, 18, 8); const im = img(`${assetBase}thumbs/${ph.file}`);
         if (im.complete && im.naturalWidth) ctx.drawImage(im, -30, -22, 60, 40); else { ctx.fillStyle = '#c9c3b2'; ctx.fillRect(-30, -22, 60, 40); }
         ctx.restore(); ctx.globalAlpha = 1;
         S.hits.unshift({ kind: 'ph', id: ph.id, x: px + 34, y: py + 26, r: 34 });

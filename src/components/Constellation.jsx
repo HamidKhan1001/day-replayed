@@ -31,13 +31,13 @@ export default function Constellation({ model, selected, onSelect }) {
       const P = n => ({ x: w_ / 2 + (n.x - cx) * sc + Math.sin(sec * 0.5 + n.p.id.length + n.x) * 1.5, y: h_ / 2 + (n.y - cy) * sc + Math.cos(sec * 0.4 + n.y) * 1.5 });
       const sel = st.sel ? idx[st.sel] : -1, near = new Set();
       for (const e of edges) { if (e.a === sel) near.add(e.b); if (e.b === sel) near.add(e.a); }
-      for (const e of edges) { const A = P(nodes[e.a]), B = P(nodes[e.b]), on = e.a === sel || e.b === sel; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.strokeStyle = on ? 'rgba(242,163,58,0.85)' : `rgba(236,233,225,${sel >= 0 ? 0.05 : Math.min(0.45, 0.09 + e.c * 0.07)})`; ctx.lineWidth = on ? 1.6 : 1; ctx.stroke(); }
+      for (const e of edges) { const A = P(nodes[e.a]), B = P(nodes[e.b]), on = e.a === sel || e.b === sel; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.strokeStyle = on ? '#d9482b' : `rgba(27,26,23,${sel >= 0 ? 0.07 : Math.min(0.6, 0.14 + e.c * 0.08)})`; ctx.lineWidth = on ? 1.6 : 1; ctx.stroke(); }
       ctx.font = '500 12px "DM Sans", sans-serif';
       nodes.forEach((n, i) => {
         const q = P(n), r = 3 + Math.min(6, Math.sqrt(n.deg)), on = i === sel, dim = sel >= 0 && !on && !near.has(i);
         ctx.globalAlpha = dim ? 0.3 : 1; ctx.beginPath(); ctx.arc(q.x, q.y, r + (on ? 2 : 0), 0, 7); ctx.fillStyle = n.p.color; ctx.fill();
-        if (on) { ctx.beginPath(); ctx.arc(q.x, q.y, r + 8, 0, 7); ctx.strokeStyle = 'rgba(242,163,58,0.6)'; ctx.stroke(); }
-        if (on || near.has(i)) { ctx.fillStyle = '#ece9e1'; ctx.fillText(n.p.name, q.x + r + 6, q.y + 4); }
+        if (on) { ctx.beginPath(); ctx.arc(q.x, q.y, r + 8, 0, 7); ctx.strokeStyle = '#d9482b'; ctx.stroke(); }
+        if (on || near.has(i)) { ctx.fillStyle = '#1b1a17'; ctx.font = 'italic 18px "Instrument Serif", serif'; ctx.fillText(n.p.name, q.x + r + 6, q.y + 4); }
         ctx.globalAlpha = 1; st.hits.push({ id: n.p.id, x: q.x, y: q.y, r: Math.max(11, r + 5) });
       });
     };

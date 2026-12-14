@@ -10,7 +10,8 @@ const WINDOW = 15;     // a sighting puts you "in that room" for +/- this many m
 
 export function prepare(ev) {
   const rooms = Object.fromEntries(ev.rooms.map(r => [r.id, { ...r, cx: r.x + r.w / 2, cy: r.y + r.h / 2 }]));
-  const people = Object.fromEntries(ev.people.map(p => [p.id, { ...p, sight: [] }]));
+  const PAL = ['#1b1a17', '#d9482b', '#2a5d5a', '#b07d12', '#4b3f8f', '#8a3b52'];
+  const people = Object.fromEntries(ev.people.map(p => [p.id, { ...p, color: PAL[Math.floor(hash(p.id + 'c') * PAL.length)], sight: [] }]));
   const photos = [...ev.photos].sort((a, b) => a.t - b.t);
   for (const ph of photos) for (const pid of ph.people) people[pid]?.sight.push({ t: ph.t, room: ph.room, photo: ph.id });
   for (const p of Object.values(people)) p.sight.sort((a, b) => a.t - b.t);

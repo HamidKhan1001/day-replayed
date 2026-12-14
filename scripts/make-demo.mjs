@@ -25,7 +25,7 @@ const people = first.map((f, i) => ({ id: 'p' + i, name: f + ' ' + last[(i * 7) 
 const slots = [[540, 570, ['lobby', 'cafe']], [570, 640, ['main']], [640, 660, ['cafe', 'expo', 'lobby']], [660, 730, ['a', 'b', 'work']],
   [730, 810, ['cafe', 'terr', 'expo']], [810, 880, ['a', 'b', 'work', 'main']], [880, 905, ['cafe', 'expo']], [905, 970, ['a', 'b', 'work']],
   [970, 1040, ['main']], [1040, 1080, ['terr', 'lobby', 'cafe']]];
-const caps = ['Great talk', 'Coffee break', 'Demo time', 'Hallway chat', 'Group shot', 'Q&A line', 'Sticker haul', 'Sunset on the terrace', 'Hands-on lab'];
+const caps = ['The line for coffee was the real keynote','Someone found the good stickers','Demo gods were kind this time','"One quick question" (it was not)','Group shot, mid-blink','Hallway track, best track','The wifi password, finally','Golden hour on the terrace','Debugging together, out loud','Slides: 3 minutes. Q&A: 30','Charging-cable diplomacy','Lanyards everywhere'];
 
 const where = people.map(() => slots.map(s => pick(s[2])));       // each person's room per slot
 const photos = []; let n = 0;
@@ -35,7 +35,7 @@ for (let si = 0; si < slots.length; si++) {
     const t = Math.round(a + (k + rnd()) * (b - a) / count), room = pick([...new Set(people.map((_, i) => where[i][si]))]);
     const here = people.filter((_, i) => where[i][si] === room); if (here.length < 2) continue;
     const ppl = [...here].sort(() => rnd() - .5).slice(0, 2 + Math.floor(rnd() * 3)).map(p => p.id);
-    photos.push({ id: 'ph' + n, file: `d${String(n).padStart(3, '0')}.jpg`, t, room, people: ppl, caption: rnd() < .5 ? pick(caps) : '' }); n++;
+    photos.push({ id: 'ph' + n, file: `d${String(n).padStart(3, '0')}.jpg`, t, room, people: ppl, caption: pick(caps) }); n++;
   }
 }
 const R = Object.fromEntries(rooms.map(r => [r.id, r]));
