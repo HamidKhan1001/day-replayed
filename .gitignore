@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+# Real attendee photos and the data built from them never go into this public repo.
+inbox/*
+!inbox/README.md
+!inbox/photos.template.csv
+!inbox/rooms.json
+public/event/
