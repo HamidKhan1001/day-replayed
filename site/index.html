@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Day, Replayed</title>
+<meta name="description" content="An idea after DevFest Peshawar 2026: turn a conference's photos into a replay of the day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="tag">DevFest Peshawar 2026 · organized by GDG Peshawar</p>
+  <h1>The Day,<br><em>Replayed.</em></h1>
+  <p class="lede">A conference ends, and the day disappears into a photo folder nobody opens twice. This is an idea for getting it back.</p>
+</header>
+
+<section class="photos" aria-label="Photos from the day">
+  <figure style="--r:-2deg;--c:var(--yel)"><img src="photos/stage.jpg" alt="The main stage with a speaker at the podium, a large screen and sponsor banners, audience in the foreground"><figcaption><b>Main stage</b>“Attention is not affinity.” One slide, four sponsor banners, and a lot of heads.</figcaption></figure>
+  <figure style="--r:1.6deg;--c:var(--red)"><img src="photos/hoodie.jpg" alt="Back of a DevFest Core Crew hoodie with Urdu text on a red shape"><figcaption><b>Core Crew</b>A Google AI Overview joke, in Urdu, printed on the back of the hoodie. Pinned at 34.0080° N, 71.5785° E.</figcaption></figure>
+</section>
+
+<main>
+  <section class="block">
+    <h2>Where it came from</h2>
+    <p>I went to DevFest Peshawar as an attendee. I took photos all day, like everyone else, and afterwards they were just sitting in a folder next to everything else on my phone.</p>
+    <p>That felt wrong. A whole day happened. People moved between rooms, crossed paths, sat three seats apart, and none of it survives except a pile of images. So I asked what a conference actually leaves behind, besides photos.</p>
+  </section>
+
+  <section class="block wide">
+    <h2>The idea</h2>
+    <p>Every photo already carries three facts: <b>when</b> it was taken, <b>which room</b> it was in, and <b>who</b> is in it. Put enough photos together and you can work out roughly where everyone was, all day.</p>
+    <ol class="steps">
+      <li><span>1</span><div><h3>Collect</h3><p>Photos from the day, from anyone who agrees to share them.</p></div></li>
+      <li><span>2</span><div><h3>Place</h3><p>Time from the photo, room from a quick tag, people from who’s in frame.</p></div></li>
+      <li><span>3</span><div><h3>Replay</h3><p>A floor plan plays the day back. Dots drift between rooms, photos appear where they were taken.</p></div></li>
+      <li><span>4</span><div><h3>Find yourself</h3><p>Your route, the people in your frames, and your near misses.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="block near">
+    <h2>The near miss</h2>
+    <p>This is the part I like most. Two people in the same room, at the same time, who never end up in one photo together.</p>
+    <svg viewBox="0 0 520 190" role="img" aria-label="Two dots in the same room, each in a different photo">
+      <rect x="10" y="10" width="500" height="170" rx="28" fill="#ffd24a"/>
+      <text x="30" y="40" font-weight="800" font-size="14" fill="#17161a">MAIN AUDITORIUM · 11:20</text>
+      <g stroke="#17161a" stroke-width="3"><circle cx="170" cy="115" r="12" fill="#17161a"/><circle cx="350" cy="115" r="12" fill="#fffaf0"/></g>
+      <text x="170" y="153" text-anchor="middle" font-weight="800" font-size="15" fill="#17161a">you</text>
+      <text x="350" y="153" text-anchor="middle" font-weight="800" font-size="15" fill="#17161a">someone</text>
+      <path d="M190 115 H330" stroke="#17161a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <text x="260" y="100" text-anchor="middle" font-weight="800" font-size="14" fill="#17161a">never in one frame</text>
+    </svg>
+    <p>Conferences are full of these. A replay can show you who you almost met.</p>
+  </section>
+
+  <section class="block">
+    <h2>Where it stands</h2>
+    <p>It works as a prototype: floor plan, playback, routes, near misses, a shareable card. I took the public demo down because a demo needs people, and faking people is not honest.</p>
+    <p>Real faces only go on a page when those people say yes. If GDG Peshawar or the attendees want this for a real event, I’d love to build it properly, with consent first.</p>
+  </section>
+
+  <section class="block thanks">
+    <h2>Thank you</h2>
+    <p>To GDG Peshawar, the Core Crew, the venue and sponsors, for putting this day together. I only showed up, and it gave me something to build.</p>
+  </section>
+</main>
+<footer>Built by an attendee. <a href="https://github.com/HamidKhan1001/day-replayed">Code on GitHub</a></footer>
+</body>
+</html>

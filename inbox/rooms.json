@@ -1,8 +1,0 @@
-{
-  "name": "Your Event",
-  "date": "2026",
-  "rooms": [
-    { "id": "main", "name": "Main Hall", "x": 260, "y": 20, "w": 480, "h": 250, "hue": 20 },
-    { "id": "lobby", "name": "Lobby", "x": 20, "y": 20, "w": 220, "h": 170, "hue": 35 }
-  ]
-}
